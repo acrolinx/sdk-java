@@ -43,10 +43,10 @@ import com.acrolinx.client.sdk.integration.common.IntegrationTestBase;
 import com.acrolinx.client.sdk.platform.Capabilities;
 import com.acrolinx.client.sdk.platform.GuidanceProfile;
 import com.acrolinx.client.sdk.testutils.TestUtils;
-import com.google.common.collect.Lists;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -491,7 +491,7 @@ class CheckTest extends IntegrationTestBase {
 
     ExecutorService executorService = Executors.newFixedThreadPool(numberOfChecks);
 
-    List<Future<CheckResult>> checks = Lists.newArrayList();
+    List<Future<CheckResult>> checks = new ArrayList<>();
 
     for (int i = 0; i < numberOfChecks; i++) {
       final String uuid = UUID.randomUUID().toString();
