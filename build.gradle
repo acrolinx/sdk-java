@@ -83,7 +83,12 @@ javadoc {
 
 nexusPublishing {
     repositories {
-        sonatype()
+        // OSSRH (oss.sonatype.org) reached end-of-life on 2025-06-30; publish through the
+        // Central Portal's OSSRH Staging API instead. Credentials must be a Central Portal user token.
+        sonatype {
+            nexusUrl = uri('https://ossrh-staging-api.central.sonatype.com/service/local/')
+            snapshotRepositoryUrl = uri('https://central.sonatype.com/repository/maven-snapshots/')
+        }
     }
 }
 
