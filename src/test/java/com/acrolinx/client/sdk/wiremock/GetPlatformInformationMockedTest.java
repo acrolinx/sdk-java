@@ -11,9 +11,10 @@ import com.acrolinx.client.sdk.exceptions.AcrolinxException;
 import com.acrolinx.client.sdk.platform.Server;
 import com.acrolinx.client.sdk.wiremock.common.WireMockUtils;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
-import com.google.common.collect.Lists;
 import com.google.gson.JsonSyntaxException;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,8 @@ class GetPlatformInformationMockedTest {
   @Test
   void testFetchingPlatformInformationSucces() throws AcrolinxException, URISyntaxException {
     PlatformInformation expectedPlatformInformation =
-        new PlatformInformation(new Server("2018.12", "Old Server"), Lists.newArrayList("en"));
+        new PlatformInformation(
+            new Server("2018.12", "Old Server"), new ArrayList<>(List.of("en")));
     mockSuccessResponse("", expectedPlatformInformation);
 
     PlatformInformation platformInformation =

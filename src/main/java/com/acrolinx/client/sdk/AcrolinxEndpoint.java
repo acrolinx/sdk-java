@@ -25,7 +25,6 @@ import com.acrolinx.client.sdk.internal.SignInResponse;
 import com.acrolinx.client.sdk.internal.SuccessResponse;
 import com.acrolinx.client.sdk.platform.Capabilities;
 import com.acrolinx.client.sdk.platform.Link;
-import com.google.common.base.Strings;
 import java.io.Closeable;
 import java.io.IOException;
 import java.net.URI;
@@ -133,7 +132,7 @@ public class AcrolinxEndpoint implements Closeable {
 
     String responseText = acrolinxHttpResponse.getResult();
 
-    if (Strings.isNullOrEmpty(responseText)) {
+    if (responseText == null || responseText.isEmpty()) {
       throw new AcrolinxException("Fetch failed with status " + statusCode + " and no result.");
     }
 

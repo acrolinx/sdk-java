@@ -21,8 +21,8 @@ import com.acrolinx.client.sdk.platform.configuration.Integration;
 import com.acrolinx.client.sdk.wiremock.common.WireMockUtils;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
-import com.google.common.collect.Maps;
 import java.net.URISyntaxException;
+import java.util.HashMap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -39,7 +39,7 @@ class SignInInteractiveTest {
       new SignInSuccess(
           "dummyAccessToken",
           new User("userId", "username"),
-          new Integration(Maps.<String, String>newHashMap()),
+          new Integration(new HashMap<>()),
           SignInSuccess.AuthorizationType.ACROLINX_SIGN_IN.toString());
   private final SignInPollResponse.Progress mockedSignInPollMoreResponse =
       new SignInPollResponse.Progress(new Progress(1.0, null, null));
