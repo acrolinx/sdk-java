@@ -2,6 +2,7 @@ name: Release Stable Version
 on:
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -107,14 +108,18 @@ jobs:
           git config user.email $GIT_USER_EMAIL
           git push --atomic --set-upstream origin HEAD $TAG_NAME
 
+      # Uses the built-in token, so no personal access token has to be kept valid.
+      # Pushes and pull requests made with it don't trigger workflows, so the required
+      # "Build" check is started explicitly; workflow_dispatch is exempt from that rule.
       - name: Create GitHub PR
         env:
-          GH_TOKEN: ${{ secrets.PAT }}
+          GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ steps.removeSnapshotSuffix.outputs.RELEASE_VERSION }}
           CHECKOUT_BRANCH_NAME: ${{ github.ref_name }}
           PR_BRANCH_NAME: ${{ steps.createPrBranchName.outputs.PR_BRANCH_NAME }}
         run: |
           gh pr create --title "Release $RELEASE_VERSION" --body "" --base "$CHECKOUT_BRANCH_NAME" --reviewer ${{ github.actor }}
+          gh workflow run build.yml --ref "$PR_BRANCH_NAME"
           gh pr merge $PR_BRANCH_NAME --auto --rebase --delete-branch
 
       - name: Create Draft Release
